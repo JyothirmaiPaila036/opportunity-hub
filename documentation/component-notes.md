@@ -6,7 +6,7 @@ This document summarizes the single responsibility and deliberate boundaries of 
 
 ## `src/data/opportunities.js`
 
-- **Owns**: The 12 curated student opportunities (`OPPORTUNITIES`, 3 per category) enriched with project briefs, skills, deliverables, learning outcomes, milestone roadmaps, and prep checklists, plus `CATEGORIES`, `MODES`, and `LEVELS`.
+- **Owns**: `RAW_OPPORTUNITIES` (the exact 6 Starter Kit records from `opportunities.csv`), `OPPORTUNITY_ENRICHMENT` (working UI presentation metadata keyed by ID), `OPPORTUNITIES`, `CATEGORIES`, `MODES`, and `LEVELS`.
 - **Deliberately does not know**: React state, filtering rules, UI layout, or browser storage.
 
 ---

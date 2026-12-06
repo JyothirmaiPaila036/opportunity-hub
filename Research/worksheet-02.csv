@@ -1,0 +1,13 @@
+Card or detail,Data field,Semantic element,Keyboard action,State
+OpportunityCard,title,h3,Read in heading order,Static from RAW_OPPORTUNITIES
+OpportunityCard,category,span.badge,Read as part of article card,Static from RAW_OPPORTUNITIES
+OpportunityCard,mode,span.badge,Read with icon hidden (aria-hidden=true),Static from RAW_OPPORTUNITIES
+OpportunityCard,id,span.opportunity-id-tag,Read as #id,Static from RAW_OPPORTUNITIES
+OpportunityCard,days,dl > div > dt+dd,Read as Duration: X days,Static from RAW_OPPORTUNITIES
+OpportunityCard,View details action,button[type=button],"Tab + Enter/Space opens OpportunityDetails",Updates selectedOpportunityId in App
+OpportunityCard,Save toggle,button[type=button][aria-pressed],"Tab + Enter/Space toggles saved state",Updates savedIds in useSavedOpportunities
+OpportunityCard,Compare toggle,button[type=button][aria-pressed],"Tab + Enter/Space adds or removes ID",Updates compareIds in App
+OpportunityDetails,title,h2#opportunity-detail-title[tabIndex=-1],Focused automatically on mount,Derived from selectedOpportunityId
+OpportunityDetails,id/title/category/mode/days,dl > div > dt+dd,Navigable sequentially,Derived from selectedOpportunityId
+OpportunityDetails,prepChecklist items,input[type=checkbox] + label[for],"Tab + Space toggles completion",Persisted in useOpportunityProgress
+OpportunityDetails,Back to opportunities,button[type=button],"Tab + Enter/Space returns to list and restores focus",Resets selectedOpportunityId to null

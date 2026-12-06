@@ -1,0 +1,13 @@
+Component,Inputs or props,Local state,Shared state,Purpose
+App,None (root entry),statusAnnouncement; shortlistFeedback,searchTerm; selectedCategory; selectedMode; selectedLevel; showSavedOnly; sortOrder; viewLayout; selectedOpportunityId; compareIds; savedIds; progressMap; theme,Root coordinator owning filter state and orchestrating views and Local Storage hooks
+Navbar,"savedCount; isSubView; showSavedOnly; isDark; onToggleTheme; onToggleSavedOnly; onNavigateHome",None,Reads savedCount/showSavedOnly/isDark from App,Sticky glass header with theme toggle and saved quick filter / home button
+DashboardHero,"totalCount; remoteCount; campusCount; durationRangeLabel; savedCount; totalCompletedSteps; totalPrepSteps; categoryCounts; selectedCategory; showSavedOnly; onSelectCategory; onToggleSavedOnly",None,Reads counts and toggles category/saved filters in App,Overview KPI strip and interactive discipline mix bar
+SearchBar,"searchTerm; onSearchChange",None,Controlled by searchTerm in App,Accessible labelled search input with clear button
+CategoryFilter,"categories; categoryCounts; selectedCategory; onCategoryChange",None,Controlled by selectedCategory in App,Semantic fieldset of category toggle buttons with aria-pressed
+OpportunityList,"opportunities; isSaved; compareIds; getPrepCounts; viewLayout; onViewDetails; onToggleSave; onToggleCompare; registerDetailsButton",None,Receives derived visibleOpportunities from App,Renders semantic list in Grid or List layout
+OpportunityCard,"opportunity; isSaved; isCompared; prepDoneCount; prepTotalCount; viewLayout; onViewDetails; onToggleSave; onToggleCompare; detailsButtonRef",None,Stateless presentation driven by props,Displays opportunity summary and contextual View details / Compare / Save buttons
+OpportunityDetails,"opportunity; isSaved; progress; relatedOpportunities; onToggleSave; onToggleChecklistStep; onUpdateNote; onSelectOpportunity; onBack",copyFeedback,Reads selectedOpportunity and progressMap from App,Displays full project specifications; roadmap; deliverables; and readiness tracker
+ComparisonPanel,"opportunities; isSaved; getProgress; onToggleSave; onViewDetails; onRemoveCompare; onClearCompare; onClose",None,Reads comparedOpportunities from App,Side-by-side comparison table for 2-3 selected opportunities
+EmptyState,"searchTerm; selectedCategory; selectedMode; selectedLevel; showSavedOnly; onResetFilters",None,Resets shared filters via App callback,Helpful zero-results state with Clear search and filters action
+Footer,"savedCount; isSubView; onNavigateHome",None,Reads savedCount from App,Grounded footer showing local storage scope and top/home action
+Icons,"className; filled",None,None,Pure inline SVG icon components marked aria-hidden=true

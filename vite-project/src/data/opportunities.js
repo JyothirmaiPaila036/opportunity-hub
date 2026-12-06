@@ -1,16 +1,24 @@
 /**
- * 12 curated CareerSwami student opportunities (3 per category: Design, Data, Tech, Business).
- * Preserves the original 6 core opportunities (IDs 1–6) and adds 6 complementary
- * campus and remote student projects (IDs 7–12) with rich briefs, deliverables,
- * skills, milestones, and preparation checklists.
+ * Raw dataset imported directly from CareerSwami Starter Kit (opportunities.csv).
+ * Kept distinct from UI enrichment metadata so raw vs. working data remain
+ * clearly distinguishable for Project 1 handover.
  */
-export const OPPORTUNITIES = [
-  {
-    id: 1,
-    title: 'Community poster',
-    category: 'Design',
-    mode: 'Remote',
-    days: 7,
+export const RAW_OPPORTUNITIES = [
+  { id: 1, title: 'Community poster', category: 'Design', mode: 'Remote', days: 7 },
+  { id: 2, title: 'Library cleanup', category: 'Data', mode: 'Campus', days: 14 },
+  { id: 3, title: 'Club website', category: 'Tech', mode: 'Remote', days: 21 },
+  { id: 4, title: 'Event operations', category: 'Business', mode: 'Campus', days: 7 },
+  { id: 5, title: 'Accessibility audit', category: 'Tech', mode: 'Remote', days: 10 },
+  { id: 6, title: 'Newsletter', category: 'Design', mode: 'Remote', days: 7 },
+];
+
+/**
+ * Working UI presentation metadata keyed by stable opportunity ID.
+ * Supplies rich descriptions, deliverables, milestones, and readiness steps
+ * without altering the core raw dataset fields (id, title, category, mode, days).
+ */
+export const OPPORTUNITY_ENRICHMENT = {
+  1: {
     level: 'Beginner',
     weeklyHours: '4–5 hrs',
     hostTeam: 'Student Outreach Collective',
@@ -49,12 +57,7 @@ export const OPPORTUNITIES = [
       'Verify headline and caption contrast before final export',
     ],
   },
-  {
-    id: 2,
-    title: 'Library cleanup',
-    category: 'Data',
-    mode: 'Campus',
-    days: 14,
+  2: {
     level: 'Beginner',
     weeklyHours: '5–6 hrs',
     hostTeam: 'Academic Commons & Archive Team',
@@ -93,12 +96,7 @@ export const OPPORTUNITIES = [
       'Define standard column rules for ISBN, Edition, and Wing',
     ],
   },
-  {
-    id: 3,
-    title: 'Club website',
-    category: 'Tech',
-    mode: 'Remote',
-    days: 21,
+  3: {
     level: 'Intermediate',
     weeklyHours: '6–8 hrs',
     hostTeam: 'Campus Builders Guild',
@@ -137,12 +135,7 @@ export const OPPORTUNITIES = [
       'Verify every interactive button and navigation link via Tab key',
     ],
   },
-  {
-    id: 4,
-    title: 'Event operations',
-    category: 'Business',
-    mode: 'Campus',
-    days: 7,
+  4: {
     level: 'Beginner',
     weeklyHours: '5–6 hrs',
     hostTeam: 'Student Entrepreneurship Cell',
@@ -181,12 +174,7 @@ export const OPPORTUNITIES = [
       'Prepare short 3-question QR feedback form for closing remarks',
     ],
   },
-  {
-    id: 5,
-    title: 'Accessibility audit',
-    category: 'Tech',
-    mode: 'Remote',
-    days: 10,
+  5: {
     level: 'Intermediate',
     weeklyHours: '5–6 hrs',
     hostTeam: 'Digital Inclusion Lab',
@@ -225,12 +213,7 @@ export const OPPORTUNITIES = [
       'Verify every icon-only button has an explicit accessible name',
     ],
   },
-  {
-    id: 6,
-    title: 'Newsletter',
-    category: 'Design',
-    mode: 'Remote',
-    days: 7,
+  6: {
     level: 'Beginner',
     weeklyHours: '3–4 hrs',
     hostTeam: 'Campus Editorial & Media Desk',
@@ -269,271 +252,12 @@ export const OPPORTUNITIES = [
       'Add descriptive alt text to header and spotlight visuals',
     ],
   },
-  {
-    id: 7,
-    title: 'Wayfinding icon set',
-    category: 'Design',
-    mode: 'Campus',
-    days: 12,
-    level: 'Beginner',
-    weeklyHours: '4–5 hrs',
-    hostTeam: 'Student Union & Facilities Office',
-    summary:
-      'Create a unified 16-icon signage system for study pods, accessibility ramps, quiet zones, and bike docks across the Student Union building.',
-    context:
-      'First-year visitors struggle to distinguish quiet study rooms from collaborative labs because existing floor signs mix three inconsistent icon styles.',
-    skills: ['Icon Grids', 'SVG Vectors', 'Signage Clarity', 'Visual Systems'],
-    deliverables: [
-      '16 pixel-aligned vector icons built on a uniform 24px grid and 2px stroke',
-      'Light and dark corridor placard mockups tested at hallway viewing distance',
-      'Component specification sheet detailing minimum scale and clear-space rules',
-    ],
-    learningOutcomes: [
-      'Maintain consistent stroke weight, corner radius, and optical balance across icons',
-      'Walk physical corridors to validate sign legibility under varied lighting',
-      'Deliver clean, optimized SVGs free of redundant transform groups',
-    ],
-    milestones: [
-      {
-        window: 'Days 1–4',
-        task: 'Walk Student Union floors, inventory needed labels, and sketch symbol concepts.',
-      },
-      {
-        window: 'Days 5–9',
-        task: 'Vectorize all 16 symbols on a shared grid and test corridor printouts.',
-      },
-      {
-        window: 'Days 10–12',
-        task: 'Incorporate student comprehension test feedback and package final SVG kit.',
-      },
-    ],
-    prepChecklist: [
-      'Confirm list of 16 high-traffic union zones with facilities coordinator',
-      'Set up a strict 24×24px keyline template before drawing icons',
-      'Test printed icon drafts with 5 unfamiliar students for instant recognition',
-    ],
-  },
-  {
-    id: 8,
-    title: 'Student survey metrics',
-    category: 'Data',
-    mode: 'Remote',
-    days: 10,
-    level: 'Intermediate',
-    weeklyHours: '5–6 hrs',
-    hostTeam: 'Campus Student Life Analytics',
-    summary:
-      'Clean and summarize 600 anonymized student feedback responses on club timing, workshop formats, and mentoring preferences into clear visual insights.',
-    context:
-      'Open-ended text replies and duplicate timestamp rows make it hard for student leaders to spot why attendance drops during mid-semester.',
-    skills: ['Survey Aggregation', 'Chart Selection', 'Insight Writing', 'CSV Cleaning'],
-    deliverables: [
-      'Cleaned dataset with standardized multi-select tags and zero duplicate entries',
-      'Executive summary deck featuring 5 accessible, high-contrast summary charts',
-      'Actionable scheduling recommendations backed by participation percentages',
-    ],
-    learningOutcomes: [
-      'Normalize multi-select survey responses without losing edge-case replies',
-      'Choose honest chart types and clear axis labels instead of cluttered visuals',
-      'Communicate quantitative findings concisely for non-technical club leads',
-    ],
-    milestones: [
-      {
-        window: 'Days 1–3',
-        task: 'Inspect raw survey export, handle blank values, and remove test submissions.',
-      },
-      {
-        window: 'Days 4–7',
-        task: 'Group open-ended comments into themes and calculate response breakdowns.',
-      },
-      {
-        window: 'Days 8–10',
-        task: 'Build summary charts, verify every total, and publish recommendation brief.',
-      },
-    ],
-    prepChecklist: [
-      'Verify survey file contains zero personally identifiable student info',
-      'Document how partial or skipped questions will be counted',
-      'Cross-check chart percentages against raw row totals',
-    ],
-  },
-  {
-    id: 9,
-    title: 'Makerspace inventory',
-    category: 'Data',
-    mode: 'Campus',
-    days: 18,
-    level: 'Beginner',
-    weeklyHours: '4–5 hrs',
-    hostTeam: 'Engineering Makerspace Lab',
-    summary:
-      'Build a structured hardware checkout and consumable stock sheet for 3D printers, microcontrollers, soldering kits, and safety gear in the student lab.',
-    context:
-      'Lab mentors currently track resistor packs and loaner boards on clipboards, causing unexpected stockouts right before project demo week.',
-    skills: ['Asset Tagging', 'Stock Auditing', 'Condition Logs', 'Sheet Formulas'],
-    deliverables: [
-      'Categorized inventory workbook covering 200+ tools, kits, and consumables',
-      'Automated low-stock alert thresholds and reorder lead-time columns',
-      'QR shelf-bin label templates aligned with lab cabinet bays',
-    ],
-    learningOutcomes: [
-      'Design clean relational IDs linking equipment kits to shelf locations',
-      'Apply conditional formatting and lookup formulas to flag overdue checkouts',
-      'Verify digital records against physical lab drawers systematically',
-    ],
-    milestones: [
-      {
-        window: 'Days 1–6',
-        task: 'Audit cabinet bays on campus and standardize part names and SKU codes.',
-      },
-      {
-        window: 'Days 7–13',
-        task: 'Configure reorder thresholds, loan status columns, and summary counts.',
-      },
-      {
-        window: 'Days 14–18',
-        task: 'Print bin labels, run pilot checkout with lab mentors, and finalize guide.',
-      },
-    ],
-    prepChecklist: [
-      'Schedule physical bay access hours with the makerspace supervisor',
-      'Agree on consistent naming rules for loaner kits vs. consumables',
-      'Test low-stock alert formulas with sample zero-quantity entries',
-    ],
-  },
-  {
-    id: 10,
-    title: 'Study group matcher',
-    category: 'Tech',
-    mode: 'Remote',
-    days: 28,
-    level: 'Intermediate',
-    weeklyHours: '6–8 hrs',
-    hostTeam: 'Peer Learning Engineering Collective',
-    summary:
-      'Develop a frontend prototype that lets students filter peer study pods by subject, weekly time slot, and preferred collaboration style with saved bookmarks.',
-    context:
-      'Introductory course students often want small 3–4 person study pods matched by schedule availability rather than noisy 300-member group chats.',
-    skills: ['React State', 'Matching Logic', 'Accessible Forms', 'Local Storage'],
-    deliverables: [
-      'Interactive React filter and availability-matching interface with clean state',
-      'Accessible pod creation form with real-time validation and clear error messages',
-      'Persistent Local Storage bookmarking tested across browser reloads',
-    ],
-    learningOutcomes: [
-      'Model multi-filter UI state without duplicating derived arrays in React',
-      'Write resilient browser persistence hooks with safe JSON error handling',
-      'Design clear empty states and keyboard-friendly form controls',
-    ],
-    milestones: [
-      {
-        window: 'Days 1–8',
-        task: 'Define pod schema, component tree, and accessible filter controls.',
-      },
-      {
-        window: 'Days 9–20',
-        task: 'Build matching filters, pod detail view, and Local Storage persistence.',
-      },
-      {
-        window: 'Days 21–28',
-        task: 'Perform 320px responsive and keyboard QA, polish CSS, and verify build.',
-      },
-    ],
-    prepChecklist: [
-      'Sketch state ownership diagram before writing component files',
-      'Define strict validation rules for form fields and time slots',
-      'Verify zero horizontal overflow and clear focus rings on mobile',
-    ],
-  },
-  {
-    id: 11,
-    title: 'Sponsor outreach kit',
-    category: 'Business',
-    mode: 'Remote',
-    days: 12,
-    level: 'Beginner',
-    weeklyHours: '4–5 hrs',
-    hostTeam: 'Annual Hackathon Partnerships Team',
-    summary:
-      'Prepare a polished partnership prospect list, tiered sponsorship breakdown, and personalized outreach templates for the upcoming spring student hackathon.',
-    context:
-      'Local tech startups and developer-tool teams often support student hackathons when benefits, audience reach, and mentorship tiers are clearly framed.',
-    skills: ['Tier Packaging', 'Partner Research', 'Outreach Copy', 'CRM Tracking'],
-    deliverables: [
-      'Three clear sponsorship tiers (Community, Workshop, Title) with cost/value table',
-      'Vetted list of 25 relevant regional partners with verified contact channels',
-      'Customizable cold and warm follow-up email templates with tracking sheet',
-    ],
-    learningOutcomes: [
-      'Align event sponsorship benefits with what developer-focused teams value most',
-      'Write concise, respectful outreach notes tailored to partner priorities',
-      'Track follow-up stages cleanly in a lightweight outreach pipeline sheet',
-    ],
-    milestones: [
-      {
-        window: 'Days 1–4',
-        task: 'Research prior hackathon outcomes and define transparent sponsorship tiers.',
-      },
-      {
-        window: 'Days 5–9',
-        task: 'Compile 25 target partners and draft tailored initial + follow-up templates.',
-      },
-      {
-        window: 'Days 10–12',
-        task: 'Review copy with student organizers and finalize outreach tracker.',
-      },
-    ],
-    prepChecklist: [
-      'Gather expected student attendee count and last year demo stats',
-      'Verify all partner names and official community contact pages',
-      'Keep outreach emails scannable under 150 words with one clear ask',
-    ],
-  },
-  {
-    id: 12,
-    title: 'Club budget planner',
-    category: 'Business',
-    mode: 'Campus',
-    days: 15,
-    level: 'Intermediate',
-    weeklyHours: '5–6 hrs',
-    hostTeam: 'Student Council Finance Desk',
-    summary:
-      'Standardize semester budget request templates and expense tracking sheets for 12 campus societies applying for annual student union grants.',
-    context:
-      'Grant approvals get delayed every semester because student treasurers submit inconsistent expense categories and miss vendor quote documentation.',
-    skills: ['Cost Forecasting', 'Expense Tracking', 'Grant Reporting', 'Vendor Quotes'],
-    deliverables: [
-      'Standardized semester budget template with fixed vs. variable cost categories',
-      'Pre-submission checklist verifying vendor quotes and receipt requirements',
-      'Sample filled-out workshop budget demonstrating break-even & buffer rules',
-    ],
-    learningOutcomes: [
-      'Separate one-time capital purchases from recurring semester operating costs',
-      'Design foolproof budget sheets that prevent formula errors for new treasurers',
-      'Present financial proposals clearly for student council review boards',
-    ],
-    milestones: [
-      {
-        window: 'Days 1–5',
-        task: 'Meet student treasurers on campus to review past grant rejection reasons.',
-      },
-      {
-        window: 'Days 6–11',
-        task: 'Build standardized workbook, summary tabs, and example workshop budget.',
-      },
-      {
-        window: 'Days 12–15',
-        task: 'Pilot template with two club treasurers and refine instruction notes.',
-      },
-    ],
-    prepChecklist: [
-      'Obtain current semester student union grant cap and receipt rules',
-      'Identify the 5 most common treasurer submission mistakes',
-      'Test spreadsheet formulas against missing or zero-dollar line items',
-    ],
-  },
-];
+};
+
+export const OPPORTUNITIES = RAW_OPPORTUNITIES.map((rawItem) => ({
+  ...rawItem,
+  ...(OPPORTUNITY_ENRICHMENT[rawItem.id] ?? {}),
+}));
 
 /**
  * Allowed category filter options (in display order).

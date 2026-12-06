@@ -1,0 +1,12 @@
+Action,Input,State change,Visible feedback,Persistence
+Type in search box,searchTerm string (e.g. "poster"),Updates searchTerm in App; recomputes filteredOpportunities,Cards filter immediately and results summary updates live,Not persisted (session filter)
+Select category button,Category ("All"|"Design"|"Data"|"Tech"|"Business"),Updates selectedCategory in App; combines via AND logic,Selected chip highlights with aria-pressed=true,Not persisted (session filter)
+Select delivery mode,Mode ("All"|"Remote"|"Campus"),Updates selectedMode in App; combines via AND logic,Active segmented button elevates,Not persisted (session filter)
+Select skill level,Level ("All"|"Beginner"|"Intermediate"),Updates selectedLevel in App; combines via AND logic,Active segmented button elevates,Not persisted (session filter)
+Click Save / Unsave,Opportunity numeric id,Adds or removes id in savedIds via useSavedOpportunities,Button switches Save <-> Saved; Navbar/Hero count updates; polite live status announces,Saved in localStorage key careerswami_saved_opportunities
+Click View details,Opportunity numeric id,Sets selectedOpportunityId and records lastViewedIdRef,Opens OpportunityDetails and focuses detail heading,Not persisted (view state)
+Click Back to opportunities,None,Resets selectedOpportunityId to null,Returns to list and restores focus to source View details button,Preserves active filters and saved items
+Toggle prep checklist step,"Opportunity id + step index",Updates completedSteps array in useOpportunityProgress,Progress bar percentage and Hero global readiness update,Saved in localStorage key careerswami_opportunity_progress
+Edit personal project note,"Opportunity id + note text",Updates note string in useOpportunityProgress,Character count updates live,Saved in localStorage key careerswami_opportunity_progress
+Toggle Light / Dark theme,None,Toggles theme ('light' <-> 'dark') via useTheme,Updates data-theme attribute and glass palette,Saved in localStorage key careerswami_glass_theme
+Click Clear search and filters,None,Resets searchTerm; selectedCategory; selectedMode; selectedLevel; showSavedOnly,All 6 opportunities reappear cleanly,Saved items remain intact

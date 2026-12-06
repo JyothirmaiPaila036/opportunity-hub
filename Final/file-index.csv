@@ -1,0 +1,27 @@
+File or URL,Purpose,Open or run steps,Version,Access checked
+README.md,Main repository guide with setup; start; reset; test; credits; and reflection,Open in Markdown viewer or GitHub repo homepage,v1,Yes
+Brief/opportunities.csv,Untouched raw opportunity dataset from Starter Kit,Open in text editor or spreadsheet tool,Raw v1,Yes
+Brief/starter-brief.txt,Untouched project brief specification from Starter Kit,Open in text editor,Raw v1,Yes
+Brief/project-brief-notes.md,Tool versions; learning goal; schedule; and raw vs working data notes,Open in Markdown viewer,v1,Yes
+Research/worksheet-01.csv,Checkpoint 01 component props and state ownership map,Open in spreadsheet or text editor,v1,Yes
+Research/worksheet-02.csv,Checkpoint 02 card/detail semantic element and keyboard map,Open in spreadsheet or text editor,v1,Yes
+Research/wireframes-and-notes.md,Mobile 320px and desktop wireframes plus MDN/React notes,Open in Markdown viewer,v1,Yes
+Build/worksheet-03.csv,Checkpoint 03 interactive state and persistence table,Open in spreadsheet or text editor,v1,Yes
+Build/worksheet-05.csv,Checkpoint 05 issue fixes and simplicity trade-offs log,Open in spreadsheet or text editor,v1,Yes
+Build/build-notes.md,Build architecture summary and simplicity decisions,Open in Markdown viewer,v1,Yes
+Test/worksheet-04.csv,Checkpoint 04 10-case awkward-case and edge-case test sheet,Open in spreadsheet or text editor,v1,Yes
+Test/evidence-log.csv,Truthful automated pass log and pending manual test tracker,Open in spreadsheet or text editor,v1,Yes
+Final/worksheet-06.csv,Checkpoint 06 reviewer handover walkthrough steps,Open in spreadsheet or text editor,v1,Yes
+Final/file-index.csv,Master index of repository deliverables and access status,Open in spreadsheet or text editor,v1,Yes
+Final/handover-reflection.md,Final handover checklist; credits/AI disclosure; limitation; and next step,Open in Markdown viewer,v1,Yes
+documentation/component-tree.md,Detailed component hierarchy; state ownership; and prop contracts,Open in Markdown viewer,v1,Yes
+documentation/component-notes.md,Component responsibilities and deliberate boundaries,Open in Markdown viewer,v1,Yes
+documentation/keyboard-audit.md,Keyboard accessibility specification and manual verification matrix,Open in Markdown viewer,v1,Yes
+documentation/test-report.md,Comprehensive QA checklist separated into automated vs pending manual tests,Open in Markdown viewer,v1,Yes
+vite-project/package.json,React 19 + Vite 8 + ESLint 10 configuration and scripts,cd vite-project && npm.cmd run dev,0.0.0,Yes
+vite-project/src/data/opportunities.js,Separated RAW_OPPORTUNITIES (6 CSV items) and UI enrichment map,Imported by App.jsx,v1,Yes
+vite-project/src/hooks/useSavedOpportunities.js,Resilient Local Storage hook for saved opportunity IDs,Imported by App.jsx,v1,Yes
+vite-project/src/hooks/useOpportunityProgress.js,Local Storage hook for detail readiness checklist and notes,Imported by App.jsx,v1,Yes
+vite-project/src/hooks/useTheme.js,Local Storage hook for iOS Light/Dark Glass theme preference,Imported by App.jsx,v1,Yes
+vite-project/src/App.jsx,Root application state; AND filtering; sorting; compare; and views,Served via vite-project/src/main.jsx,v1,Yes
+vite-project/src/index.css,iOS Liquid Glass Light/Dark CSS and 320px-1200px responsive rules,Imported by vite-project/src/main.jsx,v1,Yes

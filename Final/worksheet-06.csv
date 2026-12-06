@@ -1,0 +1,7 @@
+Reviewer task,Run step,Expected outcome,Evidence file
+Install and start app,"cd vite-project && npm install && npm run dev (or npm.cmd run dev in PowerShell)",App starts on localhost and displays all 6 CareerSwami opportunities,README.md
+Search and filter journey,"Type 'tech' or 'TECH' in Search; select Tech category; verify AND combination",Displays Club website and Accessibility audit (2 of 6); Clear resets cleanly,Test/worksheet-04.csv
+Inspect details and focus return,"Open Library cleanup details; inspect ID/Title/Category/Mode/Days; click Back",Displays all 5 required fields plus brief/roadmap and returns focus to source button,documentation/keyboard-audit.md
+Save and reload persistence,"Save Library cleanup; reload browser tab (F5); click Saved only",Saved: 1 persists across reload and Library cleanup appears under Saved only,Build/worksheet-03.csv
+Verify lint and build,"cd vite-project && npm.cmd run lint && npm.cmd run build",ESLint and Vite build exit with code 0,Test/evidence-log.csv
+Reset local state,"Run localStorage.clear() in DevTools Console and reload",App returns cleanly to Saved: 0 and 0% checklist progress,README.md
