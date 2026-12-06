@@ -101,9 +101,15 @@ export function useOpportunityProgress() {
     });
   }, []);
 
+  const totalCompletedSteps = Object.values(progressMap).reduce(
+    (sum, entry) => sum + (entry?.completedSteps?.length ?? 0),
+    0
+  );
+
   return {
     getProgress,
     toggleStep,
     updateNote,
+    totalCompletedSteps,
   };
 }

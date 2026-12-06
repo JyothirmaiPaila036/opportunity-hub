@@ -1,4 +1,4 @@
-export function Footer({ savedCount, onNavigateHome }) {
+export function Footer({ savedCount, isSubView, onNavigateHome }) {
   return (
     <footer className="site-footer">
       <div className="container site-footer__inner">
@@ -6,18 +6,18 @@ export function Footer({ savedCount, onNavigateHome }) {
           <p className="site-footer__brand">
             CareerSwami – Student Opportunity Dashboard
           </p>
-          <p className="site-footer__note">
-            Pure frontend React + Vite application. Saved items and prep notes
-            stay private in your browser&apos;s Local Storage ({savedCount} saved).
+          <p className="site-footer__note tabular-nums">
+            Pure frontend React + Vite workspace · Saved items and prep checklists
+            stay private in Local Storage ({savedCount} saved).
           </p>
         </div>
 
         <button
           type="button"
-          className="btn btn-ghost btn-compact"
+          className="btn btn-glass btn-compact"
           onClick={onNavigateHome}
         >
-          Back to top
+          {isSubView ? 'Back to opportunities' : 'Back to top'}
         </button>
       </div>
     </footer>

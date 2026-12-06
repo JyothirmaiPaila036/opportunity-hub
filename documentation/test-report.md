@@ -15,11 +15,12 @@ The following checks were executed directly against the final source code in `vi
 
 ## 2. Manual Test Checklist
 
-### A. Initial Listing & Hero Metrics
+### A. Initial Listing, Hero Metrics & Glass Theme
 | ID | Test Case | Steps | Expected Result | Status | Actual Result |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | L-1 | Six exact records render | Open the app in a browser (`npm.cmd run dev`). | All 6 exact opportunities appear (`Community poster`, `Library cleanup`, `Club website`, `Event operations`, `Accessibility audit`, `Newsletter`) with exact ID, Category, Mode, and Days, plus host, summary, and skills. | `[ ] Pending` | |
-| L-2 | Hero KPIs & initial counts | Inspect hero stat cards, results summary, and navbar on fresh load. | Hero shows `6` Total Projects, `4 Remote · 2 Campus`, `7–21 Days`, `0` Saved Favourites; results show `Showing 6 of 6 opportunities`; navbar shows `Saved: 0`. | `[ ] Pending` | |
+| L-2 | Hero KPIs & discipline bar | Inspect hero stat cards, discipline bar, and navbar on fresh load. | Hero shows `6` Curated Projects, `4 Remote · 2 Campus`, `0/18 steps (0%)` Global Readiness, `0` Saved Favourites; clicking a discipline bar segment filters directly to that category. | `[ ] Pending` | |
+| L-3 | Light / Dark iOS Glass toggle | Click the `Dark` / `Light` toggle in the navbar and refresh (`F5`). | Theme switches between frosted Light Glass and Midnight Dark Glass smoothly and persists in `careerswami_glass_theme`. | `[ ] Pending` | |
 
 ### B. Search Tests
 | ID | Test Case | Steps | Expected Result | Status | Actual Result |
@@ -30,14 +31,12 @@ The following checks were executed directly against the final source code in `vi
 | S-4 | Search by skill | Clear search, then type `wcag`. | `Accessibility audit` appears (`Showing 1 of 6 opportunities`). | `[ ] Pending` | |
 | S-5 | Clear button inside search | Click the `Clear` button inside the search bar. | Search input clears and all 6 opportunities return. | `[ ] Pending` | |
 
-### C. Category & Mode Filter Tests
+### C. Category, Mode & Layout Filter Tests
 | ID | Test Case | Steps | Expected Result | Status | Actual Result |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| F-1 | Filter `Design` | Click `Design` category button. | Shows `Community poster` and `Newsletter` (`2 of 6`), `aria-pressed="true"`. | `[ ] Pending` | |
-| F-2 | Filter `Data` | Click `Data` category button. | Shows `Library cleanup` (`1 of 6`). | `[ ] Pending` | |
-| F-3 | Filter `Tech` | Click `Tech` category button. | Shows `Club website` and `Accessibility audit` (`2 of 6`). | `[ ] Pending` | |
-| F-4 | Filter `Business` | Click `Business` category button. | Shows `Event operations` (`1 of 6`). | `[ ] Pending` | |
-| F-5 | Filter Delivery Mode | Click `Campus` mode chip, then `Remote`, then `All`. | `Campus` shows 2 items; `Remote` shows 4 items; `All` restores all 6. | `[ ] Pending` | |
+| F-1 | Filter `Design`, `Data`, `Tech`, `Business`, `All` | Click each category chip sequentially. | Shows `2` (Design), `1` (Data), `2` (Tech), `1` (Business), and `6` (All) with `aria-pressed="true"` on the active chip. | `[ ] Pending` | |
+| F-2 | Filter Delivery Mode | Click `Campus`, then `Remote`, then `All` in Delivery mode. | `Campus` shows 2 items; `Remote` shows 4 items; `All` restores 6. | `[ ] Pending` | |
+| F-3 | Grid / List layout toggle | Click `List`, then `Grid` in the results toolbar. | Desktop/tablet switches cleanly between multi-column cards (`Grid`) and horizontal row cards (`List`). | `[ ] Pending` | |
 
 ### D. Combined Search & Filter (AND Logic) Tests
 | ID | Test Case | Steps | Expected Result | Status | Actual Result |
@@ -46,14 +45,21 @@ The following checks were executed directly against the final source code in `vi
 | C-2 | Search + Category mismatch | Select `Tech` and type `poster`. | 0 results (`Showing 0 of 6 opportunities`), proving AND logic. | `[ ] Pending` | |
 | C-3 | Category + Mode mismatch | Select `Design` and select `Campus`. | 0 results (`Showing 0 of 6 opportunities`) because both Design projects are Remote. | `[ ] Pending` | |
 
-### E. Opportunity Detail View & Readiness Tracker Tests
+### E. Opportunity Detail View, Copy Brief & Readiness Tracker Tests
 | ID | Test Case | Steps | Expected Result | Status | Actual Result |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| D-1 | Open rich detail view | Click `View details` on `Library cleanup`. | Detail view displays ID `2`, Title `Library cleanup`, Category `Data`, Mode `Campus`, `14 days`, overview, deliverables, milestones, skills/outcomes, and specifications card. | `[ ] Pending` | |
-| D-2 | Readiness checklist & notes persistence | Check 2 steps in `My Readiness Checklist`, type a note, reload (`F5`), and reopen `Library cleanup`. | Progress bar shows `2/3 (67%)` and typed note persists via `careerswami_opportunity_progress` in Local Storage. | `[ ] Pending` | |
-| D-3 | Save sync & Back navigation | Click `Save Opportunity` inside details, then click `Back to opportunities` or `All opportunities`. | Returns to list with `Library cleanup` card showing `Saved` and navbar/hero showing `1` saved. | `[ ] Pending` | |
+| D-1 | Open rich detail view | Click `View details` on `Library cleanup`. | Detail view displays breadcrumb, ID `2`, Title `Library cleanup`, Category `Data`, Mode `Campus`, `14 days`, overview, deliverables, milestones, skills/outcomes, and specifications card. | `[ ] Pending` | |
+| D-2 | Readiness checklist & notes persistence | Check 2 steps in `My Readiness Checklist`, type a note, reload (`F5`), and reopen `Library cleanup`. | Progress bar shows `2/3 (67%)`, Hero Global Readiness updates to `2/18 steps (11%)`, and typed note persists via `careerswami_opportunity_progress`. | `[ ] Pending` | |
+| D-3 | Copy project brief button | Click `Copy project brief` in details view. | Button gives `Brief copied` feedback and clipboard receives formatted project details. | `[ ] Pending` | |
+| D-4 | Save sync & Back navigation | Click `Save Opportunity` inside details, then click `Back to opportunities` or `All opportunities`. | Returns to list with `Library cleanup` card showing `Saved` and focus returning to its `View details` button. | `[ ] Pending` | |
 
-### F. Save / Unsave, Sort & Local Storage Persistence Tests
+### F. Side-by-Side Comparison Tests
+| ID | Test Case | Steps | Expected Result | Status | Actual Result |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| M-1 | Compare dock & limit | Click `Compare` on 1, 2, 3, and attempt a 4th card. | Floating glass dock appears; button enables at 2 items; 4th card triggers polite limit notice (max 3). | `[ ] Pending` | |
+| M-2 | Comparison matrix & Escape | Click `Compare (2)` in the dock, inspect table, then press `Escape`. | Matrix compares ID, Mode, Duration, Effort, Level, Host, Skills, Deliverables, and Readiness; `Escape` returns cleanly to the list. | `[ ] Pending` | |
+
+### G. Save / Unsave, Sort & Local Storage Persistence Tests
 | ID | Test Case | Steps | Expected Result | Status | Actual Result |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | P-1 | Save and reload | Save `Community poster` (ID 1) and `Club website` (ID 3), inspect DevTools Local Storage, then refresh (`F5`). | `careerswami_saved_opportunities` equals `[1,3]`; after refresh both cards stay `Saved` and saved count stays `2`. | `[ ] Pending` | |
@@ -63,24 +69,25 @@ The following checks were executed directly against the final source code in `vi
 | P-5 | Non-array / invalid types in storage | Run `localStorage.setItem('careerswami_saved_opportunities', '{"bad":true}')` or `'["x",999,2,2]'` and refresh. | Invalid object becomes `[]`; mixed array filters cleanly to `[2]` with zero errors. | `[ ] Pending` | |
 | P-6 | Saved-only filter & duration sort | Save ID 2 (`14 days`) and ID 3 (`21 days`), click `Saved only`, then switch Sort between `Shortest first` and `Longest first`. | Only saved cards render and reorder cleanly (`14 days` vs `21 days`) without mutating base list order. | `[ ] Pending` | |
 
-### G. Empty State Tests
+### H. Empty State Tests
 | ID | Test Case | Steps | Expected Result | Status | Actual Result |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | E-1 | Zero results message | Search `nonexistent` or combine `Design` + `Campus`. | `No matching opportunities found` renders with active filter summary and `Clear search and filters` button. | `[ ] Pending` | |
 | E-2 | Reset from empty state | Click `Clear search and filters`. | Search, category, mode, and saved-only filters all reset and all 6 opportunities reappear. | `[ ] Pending` | |
 
-### H. Responsive Layout Tests
-| ID | Viewport | Checks | Expected Result | Status | Actual Result |
+### I. Responsive Layout & Environmental Media Query Tests
+| ID | Viewport / Setting | Checks | Expected Result | Status | Actual Result |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| R-1 | `320px` width (mobile small) | Inspect list view, hero cards, controls, and detail view in DevTools (`320 x 640`). | Single-column layout, zero horizontal scrollbar (`scrollWidth <= innerWidth`), zero clipped buttons or inputs. | `[ ] Pending` | |
-| R-2 | `375px` width (mobile standard) | Inspect list, controls, empty state, and detail view (`375 x 812`). | Clean spacing, filter pills wrap neatly, readable typography. | `[ ] Pending` | |
-| R-3 | Tablet (`768px`) | Inspect dashboard and detail view at `768 x 1024`. | 2-column hero stats & card grid, clean spacing. | `[ ] Pending` | |
-| R-4 | Desktop (`1280px`) | Inspect dashboard and detail view at `1280 x 800`. | 4-column hero stats, 3-column card grid, and 2-column detail + sidebar layout. | `[ ] Pending` | |
+| R-1 | `320px` width (mobile small) | Inspect list view, hero, controls, compare dock, comparison matrix, and detail view (`320 x 640`). | Single-column layout, `scrollWidth <= innerWidth` (zero page overflow), zero clipped buttons or inputs. | `[ ] Pending` | |
+| R-2 | `375px` width (mobile standard) | Inspect list, controls, empty state, and detail view (`375 x 812`). | Clean spacing, 3-column card meta strip, theme text visible, readable typography. | `[ ] Pending` | |
+| R-3 | Tablet (`768px`) | Inspect dashboard, list mode, and detail view at `768 x 1024`. | 2-column hero stats & card grid, horizontal row mode, clean spacing. | `[ ] Pending` | |
+| R-4 | Desktop (`1280px`) | Inspect dashboard and detail view at `1280 x 800`. | 4-column hero stats, 3-column card grid, sticky detail sidebar (`top: 5.25rem`). | `[ ] Pending` | |
+| R-5 | Reduced transparency & motion | Toggle OS/DevTools `prefers-reduced-transparency` and `prefers-reduced-motion`. | Glass panels switch to high-opacity surfaces without blur; transitions/lifts disable cleanly. | `[ ] Pending` | |
 
-### I. Accessibility Tests
+### J. Accessibility Tests
 | ID | Test Case | Steps | Expected Result | Status | Actual Result |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | A-1 | Label association | Click `Search opportunities`, `Sort`, and checklist step labels in UI. | Clicking each label focuses/toggles its paired input, select, or checkbox. | `[ ] Pending` | |
-| A-2 | Keyboard Tab traversal | Navigate entire app using `Tab`, `Shift+Tab`, `Enter`, `Space`. | All controls reachable with visible blue `:focus-visible` outline and zero traps. | `[ ] Pending` | |
-| A-3 | Live region & progressbar | Test with screen reader (NVDA/Narrator/VoiceOver) while filtering, saving, and checking readiness items. | Live counts, save announcements, and checklist `progressbar` values read accurately. | `[ ] Pending` | |
-| A-4 | Contrast & Lighthouse audit | Run Chrome DevTools Lighthouse Accessibility audit on desktop and mobile. | Verify landmarks, contrast, and accessible names pass cleanly. | `[ ] Pending` | |
+| A-2 | Keyboard Tab traversal | Navigate entire app using `Tab`, `Shift+Tab`, `Enter`, `Space`, `Escape`. | All controls reachable with visible focus outline in both Light and Dark themes and zero traps. | `[ ] Pending` | |
+| A-3 | Live region & progressbar | Test with screen reader (NVDA/Narrator/VoiceOver) while filtering, saving, comparing, and checking readiness items. | Live counts, save/compare announcements, and checklist `progressbar` values read accurately. | `[ ] Pending` | |
+| A-4 | Contrast & Lighthouse audit | Run Chrome DevTools Lighthouse Accessibility audit in both Light Glass and Dark Glass modes. | Verify landmarks, contrast, and accessible names pass cleanly. | `[ ] Pending` | |

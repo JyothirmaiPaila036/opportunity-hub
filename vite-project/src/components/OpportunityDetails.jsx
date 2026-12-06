@@ -1,9 +1,11 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeftIcon,
   BookmarkIcon,
   CheckCircleIcon,
+  CheckIcon,
   ClockIcon,
+  CopyIcon,
   GlobeIcon,
   MapPinIcon,
 } from './Icons';
@@ -18,6 +20,7 @@ export function OpportunityDetails({
   onBack,
 }) {
   const headingRef = useRef(null);
+  const [copyFeedback, setCopyFeedback] = useState('');
 
   useEffect(() => {
     headingRef.current?.focus();
@@ -53,23 +56,59 @@ export function OpportunityDetails({
       ? Math.round((completedCount / prepChecklist.length) * 100)
       : 0;
 
+  const handleCopyBrief = async () => {
+    const briefText = [
+      `CareerSwami Opportunity #${id}: ${title}`,
+      `Category: ${category} | Mode: ${mode} | Duration: ${durationLabel} (${weeklyHours}/wk)`,
+      `Host Team: ${hostTeam}`,
+      `Summary: ${summary}`,
+      `Deliverables:\n${deliverables.map((d) => `- ${d}`).join('\n')}`,
+    ].join('\n');
+
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(briefText);
+        setCopyFeedback('Brief copied');
+      } else {
+        setCopyFeedback('Clipboard unavailable');
+      }
+    } catch {
+      setCopyFeedback('Copy blocked');
+    }
+
+    window.setTimeout(() => {
+      setCopyFeedback('');
+    }, 2400);
+  };
+
   return (
     <section className="details-view" aria-labelledby="opportunity-detail-title">
       <div className="details-view__top">
         <button
           type="button"
-          className="btn btn-ghost back-btn"
+          className="btn btn-glass back-btn"
           onClick={onBack}
           aria-label="Back to opportunity list"
         >
           <ArrowLeftIcon className="icon icon--sm" />
           <span>Back to opportunities</span>
         </button>
+
+        <nav className="breadcrumb" aria-label="Breadcrumb">
+          <span>Dashboard</span>
+          <span aria-hidden="true">/</span>
+          <span>{category}</span>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{title}</span>
+        </nav>
       </div>
 
       <div className="detail-layout">
-        <article className="detail-main-card">
-          <div className={`detail-main-card__accent detail-main-card__accent--${categorySlug}`} aria-hidden="true" />
+        <article className="detail-main-card glass-surface">
+          <div
+            className={`detail-main-card__accent detail-main-card__accent--${categorySlug}`}
+            aria-hidden="true"
+          />
 
           <div className="detail-card__badges">
             <span className={`badge badge--${categorySlug}`}>{category}</span>
@@ -81,7 +120,13 @@ export function OpportunityDetails({
               )}
               <span>{mode}</span>
             </span>
-            <span className="opportunity-id-tag">ID #{id}</span>
+            <span className="opportunity-id-tag tabular-nums">ID #{id}</span>
+            {progressPercent === 100 && (
+              <span className="ready-pill">
+                <CheckIcon className="icon icon--xs" />
+                <span>Ready to start</span>
+              </span>
+            )}
           </div>
 
           <header className="detail-header">
@@ -104,8 +149,14 @@ export function OpportunityDetails({
             <p className="detail-body-text detail-body-text--muted">{context}</p>
           </section>
 
-          <section className="detail-section" aria-labelledby="detail-deliverables-heading">
-            <h3 id="detail-deliverables-heading" className="detail-section__title">
+          <section
+            className="detail-section"
+            aria-labelledby="detail-deliverables-heading"
+          >
+            <h3
+              id="detail-deliverables-heading"
+              className="detail-section__title"
+            >
               Key Deliverables
             </h3>
             <ul className="detail-check-list">
@@ -118,8 +169,14 @@ export function OpportunityDetails({
             </ul>
           </section>
 
-          <section className="detail-section" aria-labelledby="detail-milestones-heading">
-            <h3 id="detail-milestones-heading" className="detail-section__title">
+          <section
+            className="detail-section"
+            aria-labelledby="detail-milestones-heading"
+          >
+            <h3
+              id="detail-milestones-heading"
+              className="detail-section__title"
+            >
               Suggested {durationLabel} Roadmap
             </h3>
             <ol className="milestone-list">
@@ -135,7 +192,10 @@ export function OpportunityDetails({
             </ol>
           </section>
 
-          <section className="detail-section" aria-labelledby="detail-outcomes-heading">
+          <section
+            className="detail-section"
+            aria-labelledby="detail-outcomes-heading"
+          >
             <h3 id="detail-outcomes-heading" className="detail-section__title">
               Skills &amp; Learning Outcomes
             </h3>
@@ -154,8 +214,11 @@ export function OpportunityDetails({
           </section>
         </article>
 
-        <aside className="detail-sidebar" aria-label="Project specifications and tracker">
-          <section className="sidebar-card" aria-labelledby="specs-heading">
+        <aside
+          className="detail-sidebar"
+          aria-label="Project specifications and tracker"
+        >
+          <section className="sidebar-card glass-surface" aria-labelledby="specs-heading">
             <h3 id="specs-heading" className="sidebar-card__title">
               Opportunity Specifications
             </h3>
@@ -163,7 +226,7 @@ export function OpportunityDetails({
             <dl className="detail-specs">
               <div className="detail-specs__row">
                 <dt>Opportunity ID</dt>
-                <dd>{id}</dd>
+                <dd className="tabular-nums">{id}</dd>
               </div>
               <div className="detail-specs__row">
                 <dt>Title</dt>
@@ -179,7 +242,7 @@ export function OpportunityDetails({
               </div>
               <div className="detail-specs__row">
                 <dt>Duration</dt>
-                <dd>{durationLabel}</dd>
+                <dd className="tabular-nums">{durationLabel}</dd>
               </div>
               <div className="detail-specs__row">
                 <dt>Weekly Effort</dt>
@@ -206,6 +269,19 @@ export function OpportunityDetails({
               <button
                 type="button"
                 className="btn btn-secondary"
+                onClick={handleCopyBrief}
+              >
+                {copyFeedback === 'Brief copied' ? (
+                  <CheckIcon className="icon icon--sm" />
+                ) : (
+                  <CopyIcon className="icon icon--sm" />
+                )}
+                <span>{copyFeedback || 'Copy project brief'}</span>
+              </button>
+
+              <button
+                type="button"
+                className="btn btn-glass"
                 onClick={onBack}
               >
                 Return to list
@@ -213,12 +289,15 @@ export function OpportunityDetails({
             </div>
           </section>
 
-          <section className="sidebar-card" aria-labelledby="prep-tracker-heading">
+          <section
+            className="sidebar-card glass-surface"
+            aria-labelledby="prep-tracker-heading"
+          >
             <div className="prep-header">
               <h3 id="prep-tracker-heading" className="sidebar-card__title">
                 My Readiness Checklist
               </h3>
-              <span className="prep-badge">
+              <span className="prep-badge tabular-nums">
                 {completedCount}/{prepChecklist.length} ({progressPercent}%)
               </span>
             </div>
@@ -263,9 +342,20 @@ export function OpportunityDetails({
             </ul>
 
             <div className="prep-note-field">
-              <label htmlFor={`prep-note-${id}`} className="field-label">
-                Personal project notes
-              </label>
+              <div className="prep-note-head">
+                <label htmlFor={`prep-note-${id}`} className="field-label">
+                  Personal project notes
+                </label>
+                {personalNote.length > 0 && (
+                  <button
+                    type="button"
+                    className="note-clear-link"
+                    onClick={() => onUpdateNote(id, '')}
+                  >
+                    Clear note
+                  </button>
+                )}
+              </div>
               <textarea
                 id={`prep-note-${id}`}
                 className="prep-textarea"
@@ -274,6 +364,9 @@ export function OpportunityDetails({
                 onChange={(event) => onUpdateNote(id, event.target.value)}
                 placeholder="Jot down questions, links, or ideas (saved locally in your browser)..."
               />
+              <p className="prep-note-count tabular-nums">
+                {personalNote.length} characters · Auto-saved locally
+              </p>
             </div>
           </section>
         </aside>

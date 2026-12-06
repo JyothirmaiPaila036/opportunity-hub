@@ -10,7 +10,10 @@ export function EmptyState({
   const trimmedSearch = searchTerm.trim();
 
   return (
-    <section className="empty-state" aria-labelledby="empty-state-heading">
+    <section
+      className="empty-state glass-surface"
+      aria-labelledby="empty-state-heading"
+    >
       <div className="empty-state__icon-wrap" aria-hidden="true">
         <SearchIcon className="icon icon--lg" />
       </div>

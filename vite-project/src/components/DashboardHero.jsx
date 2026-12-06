@@ -1,35 +1,96 @@
-import { BookmarkIcon, ClockIcon, GlobeIcon, SparklesIcon } from './Icons';
+import {
+  BookmarkIcon,
+  CheckCircleIcon,
+  GlobeIcon,
+  SparklesIcon,
+} from './Icons';
+
+const DISCIPLINE_ORDER = ['Design', 'Tech', 'Data', 'Business'];
 
 export function DashboardHero({
   totalCount,
   remoteCount,
   campusCount,
   savedCount,
+  totalCompletedSteps,
+  totalPrepSteps,
+  categoryCounts,
+  selectedCategory,
   showSavedOnly,
+  onSelectCategory,
   onToggleSavedOnly,
 }) {
+  const prepPercent =
+    totalPrepSteps > 0
+      ? Math.round((totalCompletedSteps / totalPrepSteps) * 100)
+      : 0;
+
   return (
-    <section className="hero-banner" aria-labelledby="dashboard-heading">
-      <div className="hero-banner__content">
-        <span className="hero-eyebrow">
-          <SparklesIcon className="icon icon--sm" />
-          <span>CareerSwami · Student Portfolio Track</span>
-        </span>
-        <h1 id="dashboard-heading" className="hero-banner__title">
-          Discover &amp; Organize Student Opportunities
-        </h1>
-        <p className="hero-banner__subtitle">
-          Explore curated campus and remote projects across Design, Data, Tech,
-          and Business. Inspect deliverables, track your prep checklist, and
-          bookmark favourites locally.
-        </p>
+    <section className="hero-banner glass-surface" aria-labelledby="dashboard-heading">
+      <div className="hero-banner__top">
+        <div className="hero-banner__content">
+          <span className="hero-eyebrow">
+            <SparklesIcon className="icon icon--sm" />
+            <span>CareerSwami · iOS Glass Student Workspace</span>
+          </span>
+          <h1 id="dashboard-heading" className="hero-banner__title">
+            Discover &amp; Organize Student Opportunities
+          </h1>
+          <p className="hero-banner__subtitle">
+            Explore curated campus and remote projects across Design, Data,
+            Tech, and Business. Compare deliverables side-by-side, track prep
+            milestones, and save favourites locally.
+          </p>
+        </div>
+
+        <div className="hero-discipline-panel" aria-label="Discipline mix quick filter">
+          <div className="hero-discipline-panel__head">
+            <span className="hero-discipline-panel__label">
+              Category Distribution
+            </span>
+            <span className="hero-discipline-panel__hint">
+              Tap a discipline to filter
+            </span>
+          </div>
+
+          <div className="discipline-bar">
+            {DISCIPLINE_ORDER.map((category) => {
+              const count = categoryCounts[category] ?? 0;
+              const isSelected = selectedCategory === category;
+              const slug = category.toLowerCase();
+
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  style={{ flexGrow: count }}
+                  className={`discipline-segment discipline-segment--${slug} ${
+                    isSelected ? 'is-selected' : ''
+                  }`}
+                  aria-pressed={isSelected}
+                  aria-label={`Filter ${category} (${count} ${
+                    count === 1 ? 'opportunity' : 'opportunities'
+                  })`}
+                  onClick={() =>
+                    onSelectCategory(isSelected ? 'All' : category)
+                  }
+                >
+                  <span className="discipline-segment__name">{category}</span>
+                  <span className="discipline-segment__count tabular-nums">
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </div>
 
       <div className="hero-stats" aria-label="Dashboard overview metrics">
         <div className="stat-card">
-          <span className="stat-card__label">Total Projects</span>
-          <strong className="stat-card__value">{totalCount}</strong>
-          <span className="stat-card__meta">Across 4 disciplines</span>
+          <span className="stat-card__label">Curated Projects</span>
+          <strong className="stat-card__value tabular-nums">{totalCount}</strong>
+          <span className="stat-card__meta">4 student disciplines</span>
         </div>
 
         <div className="stat-card">
@@ -37,19 +98,26 @@ export function DashboardHero({
             <GlobeIcon className="icon icon--xs" />
             <span>Delivery Split</span>
           </span>
-          <strong className="stat-card__value">
+          <strong className="stat-card__value tabular-nums">
             {remoteCount} Remote · {campusCount} Campus
           </strong>
-          <span className="stat-card__meta">Flexible student formats</span>
+          <span className="stat-card__meta">7–21 day sprints</span>
         </div>
 
         <div className="stat-card">
           <span className="stat-card__label">
-            <ClockIcon className="icon icon--xs" />
-            <span>Timeline Range</span>
+            <CheckCircleIcon className="icon icon--xs" />
+            <span>Global Readiness</span>
           </span>
-          <strong className="stat-card__value">7–21 Days</strong>
-          <span className="stat-card__meta">Short sprint commitments</span>
+          <strong className="stat-card__value tabular-nums">
+            {totalCompletedSteps}/{totalPrepSteps} steps ({prepPercent}%)
+          </strong>
+          <div className="mini-progress" aria-hidden="true">
+            <div
+              className="mini-progress__fill"
+              style={{ width: `${prepPercent}%` }}
+            />
+          </div>
         </div>
 
         <button
@@ -64,9 +132,9 @@ export function DashboardHero({
             <BookmarkIcon filled={savedCount > 0} className="icon icon--xs" />
             <span>Saved Favourites</span>
           </span>
-          <strong className="stat-card__value">{savedCount}</strong>
+          <strong className="stat-card__value tabular-nums">{savedCount}</strong>
           <span className="stat-card__meta">
-            {showSavedOnly ? 'Showing saved only' : 'Click to filter saved'}
+            {showSavedOnly ? 'Filtering saved only' : 'Click to filter saved'}
           </span>
         </button>
       </div>

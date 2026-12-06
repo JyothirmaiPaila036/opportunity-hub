@@ -1,6 +1,6 @@
 # CareerSwami – Student Opportunity Dashboard
 
-A responsive, accessible React application built for **CareerSwami Frontend Development (React) Project 1**. Students can browse six richly detailed campus and remote opportunities, search across title, category, mode, and skills, filter by category and delivery mode using combined AND logic, inspect comprehensive project briefs and milestones, track readiness checklists locally, and save favourites persistently in browser Local Storage.
+A responsive, accessible **iOS Liquid Glass** React dashboard built for **CareerSwami Frontend Development (React) Project 1**. Students can browse six richly detailed campus and remote opportunities, switch between Light Glass and Midnight Dark Glass themes, search across title, category, mode, and skills, filter by category and delivery mode using combined AND logic, compare up to three opportunities side-by-side, inspect project briefs and timelines, track readiness checklists locally, and save favourites persistently in browser Local Storage.
 
 ---
 
@@ -9,8 +9,8 @@ A responsive, accessible React application built for **CareerSwami Frontend Deve
 - **React** (`^19.3.1`)
 - **Vite** (`^8.4.0`)
 - **JavaScript** (ES Modules + JSX)
-- **HTML5** (Semantic landmarks and native interactive controls)
-- **CSS3** (Mobile-first responsive Grid & Flexbox with reduced-motion support)
+- **HTML5** (Semantic landmarks, Open Graph & `theme-color` meta tags, native interactive controls)
+- **CSS3** (iOS frosted glass `backdrop-filter`, mobile-first Grid & Flexbox, `prefers-reduced-transparency`, `prefers-reduced-motion`, `forced-colors`, and `hover: hover` media queries)
 - **ESLint** (`^10.15.0` with `eslint-plugin-react-hooks` and `eslint-plugin-react-refresh`)
 - **Browser Local Storage** (100% client-side persistence, zero backend required)
 - **Git & GitHub**
@@ -19,14 +19,15 @@ A responsive, accessible React application built for **CareerSwami Frontend Deve
 
 ## Project Features
 
-- **Dashboard Overview Hero & Live Metrics**: Displays total project count (`6`), Remote vs. Campus split (`4 Remote · 2 Campus`), timeline range (`7–21 Days`), and an interactive **Saved Favourites** quick-filter metric card.
-- **Rich Opportunity Cards**: Renders the exact 6 sample opportunities (`Community poster`, `Library cleanup`, `Club website`, `Event operations`, `Accessibility audit`, `Newsletter`) with category accent bars, host team, summary, skill tags, duration, weekly effort, level, and contextual actions through reusable presentational `OpportunityCard` components.
-- **Case-Insensitive Search**: Filters opportunities across **title**, **category**, **mode**, and **skills** using a properly labelled search input (`<label htmlFor="opportunity-search">`) with a keyboard-accessible clear button.
-- **Category & Mode Filters (AND Logic)**: Supports `All`, `Design`, `Data`, `Tech`, and `Business` categories (with live item counts), plus `All`, `Remote`, and `Campus` delivery mode filtering and a **Saved only** toggle—all combined via **AND logic**.
-- **Comprehensive Opportunity Detail View**: Opens a 2-column project brief displaying **Opportunity ID**, **Title**, **Category**, **Mode**, **Duration**, **Weekly Effort**, **Level**, **Project Overview**, **Key Deliverables**, **Suggested Roadmap Milestones**, **Skills & Learning Outcomes**, and an interactive **Readiness Checklist & Personal Notes** tracker persisted in Local Storage (`careerswami_opportunity_progress`).
-- **Save & Unsave Persistence**: Every opportunity has a save toggle persisted in `localStorage` under key `careerswami_saved_opportunities` via the `useSavedOpportunities` hook. Missing, null, non-array, or corrupt JSON storage values are handled safely without errors.
-- **Duration Sorting & Helpful Empty State**: Supports non-mutating sorting (`Default (ID)`, `Shortest first`, `Longest first`) and renders an informative empty state with a **Clear search and filters** button when zero items match.
-- **Accessibility & Responsive Design**: Built mobile-first for `320px`, `375px`, tablet, and desktop widths with zero horizontal overflow, visible `:focus-visible` outlines, contextual `aria-label` names (e.g., `Save Library cleanup`), `aria-pressed` states, and `aria-live="polite"` status announcements.
+- **iOS Liquid Glass Theme + Light/Dark Mode**: Translucent frosted glass panels (`backdrop-filter: blur(22px) saturate(185%)`) over ambient gradient orbs with specular edge highlights, Light/Dark Glass switcher persisted in `localStorage` (`careerswami_glass_theme`), and graceful fallbacks for `prefers-reduced-transparency` and older browsers.
+- **Dashboard Overview Hero & Live Insights**: Displays project count (`6`), Remote vs. Campus split (`4 Remote · 2 Campus`), live global readiness progress (`X/18 steps`), an interactive **Category Distribution** bar, and a clickable **Saved Favourites** metric tile.
+- **Rich Opportunity Cards & Grid/List View Switcher**: Renders the exact 6 sample opportunities (`Community poster`, `Library cleanup`, `Club website`, `Event operations`, `Accessibility audit`, `Newsletter`) through purely presentational `OpportunityCard` components with Grid/List layout switching.
+- **Side-by-Side Comparison Workspace**: Select up to 3 opportunities using **Compare** to open a floating glass dock and inspect a structured side-by-side comparison matrix (`ComparisonPanel`) with `Escape`-key exit and focus restoration.
+- **Case-Insensitive Search + Multi-Filter AND Logic**: Searches across **title**, **category**, **mode**, and **skills**, and combines **Category** (`All`, `Design`, `Data`, `Tech`, `Business`), **Delivery mode** (`All`, `Remote`, `Campus`), and **Saved only** via **AND logic**.
+- **Comprehensive Opportunity Detail View**: Displays **Opportunity ID**, **Title**, **Category**, **Mode**, **Duration**, **Weekly Effort**, **Level**, **Project Overview**, **Key Deliverables**, **Suggested Roadmap Milestones**, **Skills & Learning Outcomes**, a one-click **Copy project brief** clipboard action, and an interactive **Readiness Checklist & Personal Notes** tracker persisted in `localStorage` (`careerswami_opportunity_progress`).
+- **Save & Unsave Persistence**: Every opportunity has a save toggle persisted in `localStorage` (`careerswami_saved_opportunities`) via `useSavedOpportunities`, handling missing, `null`, non-array, or invalid JSON values safely.
+- **Duration Sorting & Helpful Empty State**: Non-mutating sort (`Default (ID)`, `Shortest first`, `Longest first`) and an informative empty state with **Clear search and filters**.
+- **Accessibility & Precision Responsive Design**: Tuned from `320px` and `375px` mobile up through `640px`, `960px`, and `1200px` desktop widths with `env(safe-area-inset-*)`, `tabular-nums`, `scroll-padding-top`, `:focus-visible` outlines, contextual `aria-label` names, `aria-pressed` states, and `aria-live="polite"` announcements.
 
 ---
 
@@ -47,6 +48,7 @@ opportunity-hub/
 │   ├── src/
 │   │   ├── components/
 │   │   │   ├── CategoryFilter.jsx
+│   │   │   ├── ComparisonPanel.jsx
 │   │   │   ├── DashboardHero.jsx
 │   │   │   ├── EmptyState.jsx
 │   │   │   ├── Footer.jsx
@@ -60,7 +62,8 @@ opportunity-hub/
 │   │   │   └── opportunities.js
 │   │   ├── hooks/
 │   │   │   ├── useOpportunityProgress.js
-│   │   │   └── useSavedOpportunities.js
+│   │   │   ├── useSavedOpportunities.js
+│   │   │   └── useTheme.js
 │   │   ├── App.jsx
 │   │   ├── index.css
 │   │   └── main.jsx
@@ -106,8 +109,6 @@ npm run preview
 ---
 
 ## Engineering Documentation
-
-Detailed architecture, state ownership, accessibility audit notes, and manual testing checklists are in [`documentation/`](./documentation/):
 
 - [Component Tree & State Ownership](./documentation/component-tree.md)
 - [Component Notes](./documentation/component-notes.md)

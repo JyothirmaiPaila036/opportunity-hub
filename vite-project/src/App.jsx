@@ -2,16 +2,20 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { CATEGORIES, MODES, OPPORTUNITIES } from './data/opportunities';
 import { useSavedOpportunities } from './hooks/useSavedOpportunities';
 import { useOpportunityProgress } from './hooks/useOpportunityProgress';
+import { useTheme } from './hooks/useTheme';
 import { Navbar } from './components/Navbar';
 import { DashboardHero } from './components/DashboardHero';
 import { SearchBar } from './components/SearchBar';
 import { CategoryFilter } from './components/CategoryFilter';
 import { OpportunityList } from './components/OpportunityList';
 import { OpportunityDetails } from './components/OpportunityDetails';
+import { ComparisonPanel } from './components/ComparisonPanel';
 import { EmptyState } from './components/EmptyState';
 import { Footer } from './components/Footer';
+import { ColumnsIcon, GridIcon, ListIcon, XIcon } from './components/Icons';
 
 const VALID_OPPORTUNITY_IDS = OPPORTUNITIES.map((item) => item.id);
+const MAX_COMPARE_ITEMS = 3;
 
 const CATEGORY_COUNTS = CATEGORIES.reduce((counts, category) => {
   counts[category] =
@@ -27,6 +31,10 @@ const REMOTE_COUNT = OPPORTUNITIES.filter(
 const CAMPUS_COUNT = OPPORTUNITIES.filter(
   (item) => item.mode === 'Campus'
 ).length;
+const TOTAL_PREP_STEPS = OPPORTUNITIES.reduce(
+  (sum, item) => sum + item.prepChecklist.length,
+  0
+);
 
 function App() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -34,15 +42,21 @@ function App() {
   const [selectedMode, setSelectedMode] = useState('All');
   const [showSavedOnly, setShowSavedOnly] = useState(false);
   const [sortOrder, setSortOrder] = useState('default');
+  const [viewLayout, setViewLayout] = useState('grid');
   const [selectedOpportunityId, setSelectedOpportunityId] = useState(null);
-  const [saveAnnouncement, setSaveAnnouncement] = useState('');
+  const [compareIds, setCompareIds] = useState([]);
+  const [isCompareRequested, setIsCompareRequested] = useState(false);
+  const [statusAnnouncement, setStatusAnnouncement] = useState('');
 
+  const { isDark, toggleTheme } = useTheme();
   const { savedIds, isSaved, toggleSave } =
     useSavedOpportunities(VALID_OPPORTUNITY_IDS);
-  const { getProgress, toggleStep, updateNote } = useOpportunityProgress();
+  const { getProgress, toggleStep, updateNote, totalCompletedSteps } =
+    useOpportunityProgress();
 
   const lastViewedIdRef = useRef(null);
   const detailsButtonRefs = useRef(new Map());
+  const compareTriggerRef = useRef(null);
 
   const registerDetailsButton = useCallback((id, node) => {
     if (node) {
@@ -102,6 +116,15 @@ function App() {
   const selectedOpportunity =
     OPPORTUNITIES.find((item) => item.id === selectedOpportunityId) ?? null;
 
+  const comparedOpportunities = compareIds
+    .map((id) => OPPORTUNITIES.find((item) => item.id === id))
+    .filter(Boolean);
+
+  const isCompareOpen =
+    selectedOpportunity === null &&
+    isCompareRequested &&
+    comparedOpportunities.length >= 2;
+
   const hasActiveFilters =
     normalizedSearch !== '' ||
     selectedCategory !== 'All' ||
@@ -110,13 +133,22 @@ function App() {
 
   const handleViewDetails = (id) => {
     lastViewedIdRef.current = id;
+    setIsCompareRequested(false);
     setSelectedOpportunityId(id);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleBackToList = () => {
     setSelectedOpportunityId(null);
+    setIsCompareRequested(false);
   };
+
+  const handleCloseCompare = useCallback(() => {
+    setIsCompareRequested(false);
+    window.requestAnimationFrame(() => {
+      compareTriggerRef.current?.focus();
+    });
+  }, []);
 
   const handleResetFilters = () => {
     setSearchTerm('');
@@ -133,6 +165,42 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleToggleCompare = (id) => {
+    const target = OPPORTUNITIES.find((item) => item.id === id);
+    if (!target) {
+      return;
+    }
+
+    if (compareIds.includes(id)) {
+      const next = compareIds.filter((itemId) => itemId !== id);
+      setCompareIds(next);
+      if (next.length < 2) {
+        setIsCompareRequested(false);
+      }
+      setStatusAnnouncement(`${target.title} removed from comparison.`);
+      return;
+    }
+
+    if (compareIds.length >= MAX_COMPARE_ITEMS) {
+      setStatusAnnouncement(
+        `Comparison limit reached (${MAX_COMPARE_ITEMS} projects max). Remove one before adding ${target.title}.`
+      );
+      return;
+    }
+
+    const next = [...compareIds, id];
+    setCompareIds(next);
+    setStatusAnnouncement(
+      `${target.title} added to comparison (${next.length} of ${MAX_COMPARE_ITEMS}).`
+    );
+  };
+
+  const handleClearCompare = () => {
+    setCompareIds([]);
+    setIsCompareRequested(false);
+    setStatusAnnouncement('Comparison tray cleared.');
+  };
+
   const handleToggleSave = (id) => {
     const targetOpportunity = OPPORTUNITIES.find((item) => item.id === id);
     const wasSaved = isSaved(id);
@@ -145,29 +213,40 @@ function App() {
       const countText = `${nextSavedCount} ${
         nextSavedCount === 1 ? 'opportunity' : 'opportunities'
       } saved`;
-      setSaveAnnouncement(
+      setStatusAnnouncement(
         `${targetOpportunity.title} ${actionText}. ${countText}.`
       );
     }
   };
 
+  const hasCompareDock =
+    selectedOpportunity === null && !isCompareOpen && comparedOpportunities.length > 0;
+
   return (
-    <div className="app-shell">
+    <div className={`app-shell ${hasCompareDock ? 'has-compare-dock' : ''}`}>
+      <div className="ambient-backdrop" aria-hidden="true">
+        <span className="ambient-orb ambient-orb--one" />
+        <span className="ambient-orb ambient-orb--two" />
+        <span className="ambient-orb ambient-orb--three" />
+      </div>
+
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>
 
       <Navbar
         savedCount={savedIds.length}
-        isDetailView={selectedOpportunity !== null}
+        isSubView={selectedOpportunity !== null || isCompareOpen}
         showSavedOnly={showSavedOnly}
+        isDark={isDark}
+        onToggleTheme={toggleTheme}
         onToggleSavedOnly={handleToggleSavedOnly}
         onNavigateHome={handleBackToList}
       />
 
       <main id="main-content" className="main-content container">
         <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
-          {saveAnnouncement}
+          {statusAnnouncement}
         </p>
 
         {selectedOpportunity ? (
@@ -180,6 +259,17 @@ function App() {
             onUpdateNote={updateNote}
             onBack={handleBackToList}
           />
+        ) : isCompareOpen ? (
+          <ComparisonPanel
+            opportunities={comparedOpportunities}
+            isSaved={isSaved}
+            getProgress={getProgress}
+            onToggleSave={handleToggleSave}
+            onViewDetails={handleViewDetails}
+            onRemoveCompare={handleToggleCompare}
+            onClearCompare={handleClearCompare}
+            onClose={handleCloseCompare}
+          />
         ) : (
           <>
             <DashboardHero
@@ -187,11 +277,19 @@ function App() {
               remoteCount={REMOTE_COUNT}
               campusCount={CAMPUS_COUNT}
               savedCount={savedIds.length}
+              totalCompletedSteps={totalCompletedSteps}
+              totalPrepSteps={TOTAL_PREP_STEPS}
+              categoryCounts={CATEGORY_COUNTS}
+              selectedCategory={selectedCategory}
               showSavedOnly={showSavedOnly}
+              onSelectCategory={setSelectedCategory}
               onToggleSavedOnly={handleToggleSavedOnly}
             />
 
-            <section className="controls-panel" aria-label="Search and filter controls">
+            <section
+              className="controls-panel glass-surface"
+              aria-label="Search and filter controls"
+            >
               <div className="controls-panel__search">
                 <SearchBar
                   searchTerm={searchTerm}
@@ -209,7 +307,7 @@ function App() {
 
                 <fieldset className="mode-filter">
                   <legend className="field-label">Delivery mode</legend>
-                  <div className="mode-filter__list">
+                  <div className="segmented-control">
                     {MODES.map((mode) => {
                       const isActive = selectedMode === mode;
 
@@ -217,7 +315,9 @@ function App() {
                         <button
                           key={mode}
                           type="button"
-                          className={`filter-chip ${isActive ? 'is-active' : ''}`}
+                          className={`segmented-control__btn ${
+                            isActive ? 'is-active' : ''
+                          }`}
                           aria-pressed={isActive}
                           onClick={() => setSelectedMode(mode)}
                         >
@@ -240,7 +340,7 @@ function App() {
                 </h2>
 
                 <p
-                  className="results-summary"
+                  className="results-summary tabular-nums"
                   role="status"
                   aria-live="polite"
                   aria-atomic="true"
@@ -258,7 +358,9 @@ function App() {
                     aria-pressed={showSavedOnly}
                     onClick={handleToggleSavedOnly}
                   >
-                    Saved only ({savedIds.length})
+                    <span className="tabular-nums">
+                      Saved only ({savedIds.length})
+                    </span>
                   </button>
 
                   <div className="sort-control">
@@ -280,10 +382,41 @@ function App() {
                     </select>
                   </div>
 
+                  <div
+                    className="segmented-control layout-toggle"
+                    role="group"
+                    aria-label="Card layout"
+                  >
+                    <button
+                      type="button"
+                      className={`segmented-control__btn segmented-control__btn--icon ${
+                        viewLayout === 'grid' ? 'is-active' : ''
+                      }`}
+                      aria-pressed={viewLayout === 'grid'}
+                      aria-label="Grid layout"
+                      onClick={() => setViewLayout('grid')}
+                    >
+                      <GridIcon className="icon icon--xs" />
+                      <span className="layout-toggle__label">Grid</span>
+                    </button>
+                    <button
+                      type="button"
+                      className={`segmented-control__btn segmented-control__btn--icon ${
+                        viewLayout === 'list' ? 'is-active' : ''
+                      }`}
+                      aria-pressed={viewLayout === 'list'}
+                      aria-label="List layout"
+                      onClick={() => setViewLayout('list')}
+                    >
+                      <ListIcon className="icon icon--xs" />
+                      <span className="layout-toggle__label">List</span>
+                    </button>
+                  </div>
+
                   {hasActiveFilters && visibleOpportunities.length > 0 && (
                     <button
                       type="button"
-                      className="btn btn-ghost btn-compact"
+                      className="btn btn-glass btn-compact"
                       onClick={handleResetFilters}
                     >
                       Clear filters
@@ -296,8 +429,11 @@ function App() {
                 <OpportunityList
                   opportunities={visibleOpportunities}
                   isSaved={isSaved}
+                  compareIds={compareIds}
+                  viewLayout={viewLayout}
                   onViewDetails={handleViewDetails}
                   onToggleSave={handleToggleSave}
+                  onToggleCompare={handleToggleCompare}
                   registerDetailsButton={registerDetailsButton}
                 />
               ) : (
@@ -314,10 +450,68 @@ function App() {
         )}
       </main>
 
+      {hasCompareDock && (
+        <aside
+          className="compare-dock-wrap"
+          aria-label="Comparison selection dock"
+        >
+          <div className="compare-dock glass-surface">
+            <div className="compare-dock__chips">
+              <span className="compare-dock__label tabular-nums">
+                Compare ({comparedOpportunities.length}/{MAX_COMPARE_ITEMS}):
+              </span>
+              {comparedOpportunities.map((item) => (
+                <span key={item.id} className="compare-dock__chip">
+                  <span>{item.title}</span>
+                  <button
+                    type="button"
+                    className="compare-dock__chip-remove"
+                    aria-label={`Remove ${item.title} from comparison`}
+                    onClick={() => handleToggleCompare(item.id)}
+                  >
+                    <XIcon className="icon icon--xs" />
+                  </button>
+                </span>
+              ))}
+            </div>
+
+            <div className="compare-dock__actions">
+              <button
+                type="button"
+                className="btn btn-secondary btn-compact"
+                onClick={handleClearCompare}
+              >
+                Clear
+              </button>
+              <button
+                type="button"
+                ref={compareTriggerRef}
+                className="btn btn-primary btn-compact"
+                disabled={comparedOpportunities.length < 2}
+                onClick={() => {
+                  setIsCompareRequested(true);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              >
+                <ColumnsIcon className="icon icon--xs" />
+                <span>
+                  {comparedOpportunities.length < 2
+                    ? 'Select 1 more'
+                    : `Compare (${comparedOpportunities.length})`}
+                </span>
+              </button>
+            </div>
+          </div>
+        </aside>
+      )}
+
       <Footer
         savedCount={savedIds.length}
+        isSubView={selectedOpportunity !== null || isCompareOpen}
         onNavigateHome={
-          selectedOpportunity ? handleBackToList : handleScrollTop
+          selectedOpportunity || isCompareOpen
+            ? handleBackToList
+            : handleScrollTop
         }
       />
     </div>
