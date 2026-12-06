@@ -685,6 +685,13 @@ button {
   gap: 1rem;
 }
 
+.controls-panel__subfilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: end;
+}
+
 .field-label {
   display: block;
   font-size: 0.8875rem;
@@ -1133,6 +1140,26 @@ button {
   overflow-wrap: anywhere;
 }
 
+.card-prep-pill {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.35rem;
+  padding: 0.22rem 0.625rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--brand-primary-tint);
+  border: 1px solid var(--brand-eyebrow-border);
+  color: var(--brand-eyebrow-text);
+  font-size: 0.77rem;
+  font-weight: 700;
+}
+
+.card-prep-pill.is-complete {
+  background-color: var(--saved-bg);
+  border-color: var(--saved-border);
+  color: var(--saved-text);
+}
+
 .opportunity-card__actions {
   display: flex;
   flex-wrap: wrap;
@@ -1435,6 +1462,62 @@ button {
   gap: 0.4rem;
   color: var(--text-secondary);
   font-size: 0.92rem;
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.related-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--glass-bg-subtle);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.16s var(--ease-spring),
+    border-color 0.16s ease, transform 0.16s var(--ease-spring);
+}
+
+.related-card:hover {
+  background-color: var(--brand-primary-tint);
+  border-color: var(--brand-eyebrow-border);
+}
+
+.related-card__top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.related-card__days {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.related-card__title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.related-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--brand-eyebrow-text);
 }
 
 /* Sidebar */
@@ -1934,6 +2017,10 @@ button {
   .detail-main-card,
   .sidebar-card {
     padding: 1.5rem;
+  }
+
+  .related-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .has-compare-dock .site-footer {

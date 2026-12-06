@@ -6,7 +6,7 @@ This document summarizes the single responsibility and deliberate boundaries of 
 
 ## `src/data/opportunities.js`
 
-- **Owns**: The exact 6 core student opportunities (`OPPORTUNITIES`) enriched with project briefs, skills, deliverables, learning outcomes, milestone roadmaps, and prep checklists, plus `CATEGORIES` and `MODES`.
+- **Owns**: The 12 curated student opportunities (`OPPORTUNITIES`, 3 per category) enriched with project briefs, skills, deliverables, learning outcomes, milestone roadmaps, and prep checklists, plus `CATEGORIES`, `MODES`, and `LEVELS`.
 - **Deliberately does not know**: React state, filtering rules, UI layout, or browser storage.
 
 ---
@@ -34,7 +34,7 @@ This document summarizes the single responsibility and deliberate boundaries of 
 
 ## `src/App.jsx`
 
-- **Owns**: Top-level UI state (`searchTerm`, `selectedCategory`, `selectedMode`, `showSavedOnly`, `sortOrder`, `viewLayout`, `selectedOpportunityId`, `compareIds`, `isCompareRequested`, `statusAnnouncement`), combined AND filtering, non-mutating sorting, focus restoration, and floating compare dock orchestration.
+- **Owns**: Top-level UI state (`searchTerm`, `selectedCategory`, `selectedMode`, `selectedLevel`, `showSavedOnly`, `sortOrder`, `viewLayout`, `selectedOpportunityId`, `compareIds`, `isCompareRequested`, `statusAnnouncement`), combined AND filtering, non-mutating sorting, shortlist copying, focus restoration, and floating compare dock orchestration.
 - **Deliberately does not know**: `localStorage` serialization details, JSON parsing, or SVG path markup.
 
 ---
@@ -76,14 +76,14 @@ This document summarizes the single responsibility and deliberate boundaries of 
 
 ## `src/components/OpportunityCard.jsx`
 
-- **Owns**: Purely presentational glass card layout (`category`, `mode`, `id`, `title`, `hostTeam`, `summary`, `skills`, `days`, `weeklyHours`, `level`) and contextual action buttons (`View details for <title>`, `Compare <title>`, `Save <title>` / `Unsave <title>`).
+- **Owns**: Purely presentational glass card layout (`category`, `mode`, `id`, `title`, `hostTeam`, `summary`, `skills`, `days`, `weeklyHours`, `level`, optional `prepDoneCount`/`prepTotalCount` pill) and contextual action buttons (`View details for <title>`, `Compare <title>`, `Save <title>` / `Unsave <title>`).
 - **Deliberately does not know**: Browser `localStorage`, hooks, search/filter state, sibling cards, or detail/comparison views.
 
 ---
 
 ## `src/components/OpportunityDetails.jsx`
 
-- **Owns**: Rendering the full 2-column project detail view (breadcrumbs, overview, deliverables, milestone roadmap, skills/outcomes, exact specifications, copy-brief clipboard button, save toggle, and interactive readiness checklist/notes), plus focusing `#opportunity-detail-title` on mount.
+- **Owns**: Rendering the full 2-column project detail view (breadcrumbs, overview, deliverables, milestone roadmap, skills/outcomes, related projects in the same category, exact specifications, copy-brief clipboard button, save toggle, and interactive readiness checklist/notes), plus focusing `#opportunity-detail-title` on mount.
 - **Deliberately does not know**: Other opportunities, search/filter state, or `localStorage` serialization internals.
 
 ---

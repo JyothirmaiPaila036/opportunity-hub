@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { CATEGORIES, MODES, OPPORTUNITIES } from './data/opportunities';
+import { CATEGORIES, LEVELS, MODES, OPPORTUNITIES } from './data/opportunities';
 import { useSavedOpportunities } from './hooks/useSavedOpportunities';
 import { useOpportunityProgress } from './hooks/useOpportunityProgress';
 import { useTheme } from './hooks/useTheme';
@@ -12,7 +12,14 @@ import { OpportunityDetails } from './components/OpportunityDetails';
 import { ComparisonPanel } from './components/ComparisonPanel';
 import { EmptyState } from './components/EmptyState';
 import { Footer } from './components/Footer';
-import { ColumnsIcon, GridIcon, ListIcon, XIcon } from './components/Icons';
+import {
+  CheckIcon,
+  ColumnsIcon,
+  CopyIcon,
+  GridIcon,
+  ListIcon,
+  XIcon,
+} from './components/Icons';
 
 const VALID_OPPORTUNITY_IDS = OPPORTUNITIES.map((item) => item.id);
 const MAX_COMPARE_ITEMS = 3;
@@ -31,6 +38,10 @@ const REMOTE_COUNT = OPPORTUNITIES.filter(
 const CAMPUS_COUNT = OPPORTUNITIES.filter(
   (item) => item.mode === 'Campus'
 ).length;
+const DAY_VALUES = OPPORTUNITIES.map((item) => item.days);
+const DURATION_RANGE_LABEL = `${Math.min(...DAY_VALUES)}–${Math.max(
+  ...DAY_VALUES
+)} day sprints`;
 const TOTAL_PREP_STEPS = OPPORTUNITIES.reduce(
   (sum, item) => sum + item.prepChecklist.length,
   0
@@ -40,6 +51,7 @@ function App() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedMode, setSelectedMode] = useState('All');
+  const [selectedLevel, setSelectedLevel] = useState('All');
   const [showSavedOnly, setShowSavedOnly] = useState(false);
   const [sortOrder, setSortOrder] = useState('default');
   const [viewLayout, setViewLayout] = useState('grid');
@@ -47,6 +59,7 @@ function App() {
   const [compareIds, setCompareIds] = useState([]);
   const [isCompareRequested, setIsCompareRequested] = useState(false);
   const [statusAnnouncement, setStatusAnnouncement] = useState('');
+  const [shortlistFeedback, setShortlistFeedback] = useState('');
 
   const { isDark, toggleTheme } = useTheme();
   const { savedIds, isSaved, toggleSave } =
@@ -78,7 +91,7 @@ function App() {
 
   /**
    * Combined filtering uses AND logic:
-   * an opportunity appears only when category, mode, saved-only filter,
+   * an opportunity appears only when category, mode, level, saved-only filter,
    * and case-insensitive search (title, category, mode, or skills) all match.
    */
   const filteredOpportunities = OPPORTUNITIES.filter((opportunity) => {
@@ -87,6 +100,9 @@ function App() {
 
     const matchesMode =
       selectedMode === 'All' || opportunity.mode === selectedMode;
+
+    const matchesLevel =
+      selectedLevel === 'All' || opportunity.level === selectedLevel;
 
     const matchesSearch =
       normalizedSearch === '' ||
@@ -99,7 +115,13 @@ function App() {
 
     const matchesSaved = !showSavedOnly || isSaved(opportunity.id);
 
-    return matchesCategory && matchesMode && matchesSearch && matchesSaved;
+    return (
+      matchesCategory &&
+      matchesMode &&
+      matchesLevel &&
+      matchesSearch &&
+      matchesSaved
+    );
   });
 
   // Sort a shallow copy so the base dataset order is never mutated.
@@ -116,6 +138,14 @@ function App() {
   const selectedOpportunity =
     OPPORTUNITIES.find((item) => item.id === selectedOpportunityId) ?? null;
 
+  const relatedOpportunities = selectedOpportunity
+    ? OPPORTUNITIES.filter(
+        (item) =>
+          item.id !== selectedOpportunity.id &&
+          item.category === selectedOpportunity.category
+      ).slice(0, 2)
+    : [];
+
   const comparedOpportunities = compareIds
     .map((id) => OPPORTUNITIES.find((item) => item.id === id))
     .filter(Boolean);
@@ -129,7 +159,16 @@ function App() {
     normalizedSearch !== '' ||
     selectedCategory !== 'All' ||
     selectedMode !== 'All' ||
+    selectedLevel !== 'All' ||
     showSavedOnly;
+
+  const getPrepCounts = useCallback(
+    (opportunity) => ({
+      done: getProgress(opportunity.id).completedSteps.length,
+      total: opportunity.prepChecklist.length,
+    }),
+    [getProgress]
+  );
 
   const handleViewDetails = (id) => {
     lastViewedIdRef.current = id;
@@ -154,6 +193,7 @@ function App() {
     setSearchTerm('');
     setSelectedCategory('All');
     setSelectedMode('All');
+    setSelectedLevel('All');
     setShowSavedOnly(false);
   };
 
@@ -163,6 +203,32 @@ function App() {
 
   const handleScrollTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleCopySavedShortlist = async () => {
+    const savedList = OPPORTUNITIES.filter((item) => isSaved(item.id));
+    const lines = savedList.map(
+      (item) =>
+        `#${item.id} ${item.title} (${item.category} · ${item.mode} · ${item.days} days · ${item.weeklyHours}/wk)`
+    );
+    const payload = `CareerSwami Saved Opportunities (${savedList.length}):\n${lines.join(
+      '\n'
+    )}`;
+
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(payload);
+        setShortlistFeedback('Shortlist copied');
+      } else {
+        setShortlistFeedback('Clipboard unavailable');
+      }
+    } catch {
+      setShortlistFeedback('Copy blocked');
+    }
+
+    window.setTimeout(() => {
+      setShortlistFeedback('');
+    }, 2400);
   };
 
   const handleToggleCompare = (id) => {
@@ -254,9 +320,11 @@ function App() {
             opportunity={selectedOpportunity}
             isSaved={isSaved(selectedOpportunity.id)}
             progress={getProgress(selectedOpportunity.id)}
+            relatedOpportunities={relatedOpportunities}
             onToggleSave={handleToggleSave}
             onToggleChecklistStep={toggleStep}
             onUpdateNote={updateNote}
+            onSelectOpportunity={handleViewDetails}
             onBack={handleBackToList}
           />
         ) : isCompareOpen ? (
@@ -276,6 +344,7 @@ function App() {
               totalCount={OPPORTUNITIES.length}
               remoteCount={REMOTE_COUNT}
               campusCount={CAMPUS_COUNT}
+              durationRangeLabel={DURATION_RANGE_LABEL}
               savedCount={savedIds.length}
               totalCompletedSteps={totalCompletedSteps}
               totalPrepSteps={TOTAL_PREP_STEPS}
@@ -305,28 +374,53 @@ function App() {
                   onCategoryChange={setSelectedCategory}
                 />
 
-                <fieldset className="mode-filter">
-                  <legend className="field-label">Delivery mode</legend>
-                  <div className="segmented-control">
-                    {MODES.map((mode) => {
-                      const isActive = selectedMode === mode;
+                <div className="controls-panel__subfilters">
+                  <fieldset className="mode-filter">
+                    <legend className="field-label">Delivery mode</legend>
+                    <div className="segmented-control">
+                      {MODES.map((mode) => {
+                        const isActive = selectedMode === mode;
 
-                      return (
-                        <button
-                          key={mode}
-                          type="button"
-                          className={`segmented-control__btn ${
-                            isActive ? 'is-active' : ''
-                          }`}
-                          aria-pressed={isActive}
-                          onClick={() => setSelectedMode(mode)}
-                        >
-                          {mode}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </fieldset>
+                        return (
+                          <button
+                            key={mode}
+                            type="button"
+                            className={`segmented-control__btn ${
+                              isActive ? 'is-active' : ''
+                            }`}
+                            aria-pressed={isActive}
+                            onClick={() => setSelectedMode(mode)}
+                          >
+                            {mode}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </fieldset>
+
+                  <fieldset className="mode-filter">
+                    <legend className="field-label">Skill level</legend>
+                    <div className="segmented-control">
+                      {LEVELS.map((level) => {
+                        const isActive = selectedLevel === level;
+
+                        return (
+                          <button
+                            key={level}
+                            type="button"
+                            className={`segmented-control__btn ${
+                              isActive ? 'is-active' : ''
+                            }`}
+                            aria-pressed={isActive}
+                            onClick={() => setSelectedLevel(level)}
+                          >
+                            {level}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </fieldset>
+                </div>
               </div>
             </section>
 
@@ -362,6 +456,21 @@ function App() {
                       Saved only ({savedIds.length})
                     </span>
                   </button>
+
+                  {showSavedOnly && visibleOpportunities.length > 0 && (
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-compact"
+                      onClick={handleCopySavedShortlist}
+                    >
+                      {shortlistFeedback === 'Shortlist copied' ? (
+                        <CheckIcon className="icon icon--xs" />
+                      ) : (
+                        <CopyIcon className="icon icon--xs" />
+                      )}
+                      <span>{shortlistFeedback || 'Copy shortlist'}</span>
+                    </button>
+                  )}
 
                   <div className="sort-control">
                     <label
@@ -430,6 +539,7 @@ function App() {
                   opportunities={visibleOpportunities}
                   isSaved={isSaved}
                   compareIds={compareIds}
+                  getPrepCounts={getPrepCounts}
                   viewLayout={viewLayout}
                   onViewDetails={handleViewDetails}
                   onToggleSave={handleToggleSave}
@@ -441,6 +551,7 @@ function App() {
                   searchTerm={searchTerm}
                   selectedCategory={selectedCategory}
                   selectedMode={selectedMode}
+                  selectedLevel={selectedLevel}
                   showSavedOnly={showSavedOnly}
                   onResetFilters={handleResetFilters}
                 />

@@ -4,6 +4,7 @@ export function EmptyState({
   searchTerm,
   selectedCategory,
   selectedMode,
+  selectedLevel,
   showSavedOnly,
   onResetFilters,
 }) {
@@ -24,8 +25,9 @@ export function EmptyState({
         No {showSavedOnly ? 'saved ' : ''}opportunities match
         {trimmedSearch ? ` "${trimmedSearch}"` : ' your active filters'}
         {selectedCategory !== 'All' ? ` in ${selectedCategory}` : ''}
-        {selectedMode !== 'All' ? ` (${selectedMode} mode)` : ''}. Try resetting
-        your filters to browse all six projects.
+        {selectedMode !== 'All' ? ` (${selectedMode} mode)` : ''}
+        {selectedLevel !== 'All' ? ` (${selectedLevel} level)` : ''}. Try
+        resetting your filters to browse all opportunities.
       </p>
       <button
         type="button"

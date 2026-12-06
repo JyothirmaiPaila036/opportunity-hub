@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeftIcon,
+  ArrowRightIcon,
   BookmarkIcon,
   CheckCircleIcon,
   CheckIcon,
@@ -14,9 +15,11 @@ export function OpportunityDetails({
   opportunity,
   isSaved,
   progress,
+  relatedOpportunities = [],
   onToggleSave,
   onToggleChecklistStep,
   onUpdateNote,
+  onSelectOpportunity,
   onBack,
 }) {
   const headingRef = useRef(null);
@@ -212,13 +215,54 @@ export function OpportunityDetails({
               ))}
             </ul>
           </section>
+
+          {relatedOpportunities.length > 0 && (
+            <section
+              className="detail-section"
+              aria-labelledby="detail-related-heading"
+            >
+              <h3
+                id="detail-related-heading"
+                className="detail-section__title"
+              >
+                More in {category}
+              </h3>
+              <div className="related-grid">
+                {relatedOpportunities.map((related) => (
+                  <button
+                    key={related.id}
+                    type="button"
+                    className="related-card"
+                    onClick={() => onSelectOpportunity(related.id)}
+                  >
+                    <div className="related-card__top">
+                      <span className="badge badge--mode">{related.mode}</span>
+                      <span className="tabular-nums related-card__days">
+                        {related.days} days
+                      </span>
+                    </div>
+                    <strong className="related-card__title">
+                      {related.title}
+                    </strong>
+                    <span className="related-card__cta">
+                      <span>Inspect project</span>
+                      <ArrowRightIcon className="icon icon--xs" />
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
         </article>
 
         <aside
           className="detail-sidebar"
           aria-label="Project specifications and tracker"
         >
-          <section className="sidebar-card glass-surface" aria-labelledby="specs-heading">
+          <section
+            className="sidebar-card glass-surface"
+            aria-labelledby="specs-heading"
+          >
             <h3 id="specs-heading" className="sidebar-card__title">
               Opportunity Specifications
             </h3>

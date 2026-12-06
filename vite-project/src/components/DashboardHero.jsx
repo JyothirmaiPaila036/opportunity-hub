@@ -11,6 +11,7 @@ export function DashboardHero({
   totalCount,
   remoteCount,
   campusCount,
+  durationRangeLabel,
   savedCount,
   totalCompletedSteps,
   totalPrepSteps,
@@ -26,7 +27,10 @@ export function DashboardHero({
       : 0;
 
   return (
-    <section className="hero-banner glass-surface" aria-labelledby="dashboard-heading">
+    <section
+      className="hero-banner glass-surface"
+      aria-labelledby="dashboard-heading"
+    >
       <div className="hero-banner__top">
         <div className="hero-banner__content">
           <span className="hero-eyebrow">
@@ -37,13 +41,16 @@ export function DashboardHero({
             Discover &amp; Organize Student Opportunities
           </h1>
           <p className="hero-banner__subtitle">
-            Explore curated campus and remote projects across Design, Data,
-            Tech, and Business. Compare deliverables side-by-side, track prep
-            milestones, and save favourites locally.
+            Explore {totalCount} curated campus and remote projects across
+            Design, Data, Tech, and Business. Compare deliverables
+            side-by-side, track prep milestones, and save favourites locally.
           </p>
         </div>
 
-        <div className="hero-discipline-panel" aria-label="Discipline mix quick filter">
+        <div
+          className="hero-discipline-panel"
+          aria-label="Discipline mix quick filter"
+        >
           <div className="hero-discipline-panel__head">
             <span className="hero-discipline-panel__label">
               Category Distribution
@@ -101,7 +108,9 @@ export function DashboardHero({
           <strong className="stat-card__value tabular-nums">
             {remoteCount} Remote · {campusCount} Campus
           </strong>
-          <span className="stat-card__meta">7–21 day sprints</span>
+          <span className="stat-card__meta tabular-nums">
+            {durationRangeLabel}
+          </span>
         </div>
 
         <div className="stat-card">

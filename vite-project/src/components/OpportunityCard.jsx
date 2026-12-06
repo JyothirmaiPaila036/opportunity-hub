@@ -1,6 +1,7 @@
 import {
   ArrowRightIcon,
   BookmarkIcon,
+  CheckCircleIcon,
   CheckIcon,
   ClockIcon,
   ColumnsIcon,
@@ -12,6 +13,8 @@ export function OpportunityCard({
   opportunity,
   isSaved,
   isCompared,
+  prepDoneCount = 0,
+  prepTotalCount = 0,
   viewLayout = 'grid',
   onViewDetails,
   onToggleSave,
@@ -32,6 +35,8 @@ export function OpportunityCard({
   } = opportunity;
   const durationLabel = `${days} ${days === 1 ? 'day' : 'days'}`;
   const categorySlug = category.toLowerCase();
+  const isPrepComplete =
+    prepTotalCount > 0 && prepDoneCount >= prepTotalCount;
 
   return (
     <article
@@ -76,6 +81,21 @@ export function OpportunityCard({
       </div>
 
       <div className="opportunity-card__footer">
+        {prepDoneCount > 0 && (
+          <div
+            className={`card-prep-pill tabular-nums ${
+              isPrepComplete ? 'is-complete' : ''
+            }`}
+          >
+            <CheckCircleIcon className="icon icon--xs" />
+            <span>
+              {isPrepComplete
+                ? 'Checklist complete'
+                : `${prepDoneCount}/${prepTotalCount} prep ready`}
+            </span>
+          </div>
+        )}
+
         <dl className="opportunity-card__meta">
           <div className="meta-item">
             <dt>Duration</dt>
