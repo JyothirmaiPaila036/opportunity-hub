@@ -31,7 +31,7 @@ export function DashboardHero({
         <div className="hero-banner__content">
           <span className="hero-eyebrow">
             <SparklesIcon className="icon icon--sm" />
-            <span>CareerSwami · iOS Glass Student Workspace</span>
+            <span>CareerSwami ·Glass Student Workspace</span>
           </span>
           <h1 id="dashboard-heading" className="hero-banner__title">
             Discover &amp; Organize Student Opportunities
